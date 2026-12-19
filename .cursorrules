@@ -1,0 +1,16 @@
+# Cursor Rules: High-Density Apple TMA Design & Monorepo Engineering
+# Refers to root AGENTS.md
+
+## Strict UI/UX Rules:
+- Never use raw hex colors in JSX or components. Use CSS variables from `src/index.css`:
+  - `var(--bg-page)`, `var(--bg-card)`, `var(--bg-chip)`, `var(--border-color)`
+  - `var(--text-primary)`, `var(--text-secondary)`, `var(--text-muted)`, `var(--text-on-accent)`
+  - `var(--accent-blue)`, `var(--accent-blue-hover)`, `var(--accent-red)`, `var(--accent-green)`
+- Never add heavy floating drop shadows (no `shadow-2xl`, blur > 20px). Use crisp 1.5px borders and `var(--shadow-subtle)`.
+- Never use AI-generic neon/purple gradients.
+- Always provide tap feedback: class `.tap-interactive` or `active:scale(0.98)` + haptic feedback.
+- Always guard text against overflow: `overflowWrap: 'anywhere'`, `wordBreak: 'break-word'`.
+- Mandatory 5 states for any component: Empty, Skeleton/Loading, Partial/Success, Error+Retry, Overflow/Worst-case.
+
+## Mandatory Verification:
+- Always run `./scripts/check.sh` before finishing any task and ensure exit code 0.

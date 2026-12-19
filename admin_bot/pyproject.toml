@@ -1,0 +1,35 @@
+[project]
+name = "admin-bot"
+version = "0.1.0"
+description = "REC Church Telegram Mini App backend and bot"
+readme = "README.md"
+authors = [
+    { name = "akwilone", email = "akwilone@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.31.0",
+    "aiosqlite>=0.22.1",
+    "fastapi>=0.162.0",
+    "greenlet>=3.5.6",
+    "python-dotenv>=1.2.4",
+    "pydantic>=2.13.5",
+    "sqlalchemy>=2.1.6",
+    "uvicorn>=0.54.0",
+    "alembic>=1.20.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
